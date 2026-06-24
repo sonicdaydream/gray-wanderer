@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>灰色の旅人 WorldGen Edition v13.7</title>
+<title>灰色の旅人 WorldGen Edition v14.1</title>
 <style>
 :root{
   --bg:#0a0e14;--panel:#131b28;--panel2:#1b2535;--line:rgba(255,255,255,.12);--text:#eef3f8;--muted:#99a7b8;
@@ -72,7 +72,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 .dungeon-visual{position:relative;border:1px solid rgba(217,173,74,.26);border-radius:18px;overflow:hidden;background:#071018;margin-bottom:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
 .dungeon-visual svg{display:block;width:100%;height:auto;aspect-ratio:16/9}
 .dungeon-visual img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.dungeon-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,10,15,.06),rgba(7,10,15,.30));pointer-events:none}
-.dungeon-caption{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;text-shadow:0 2px 12px #000;display:flex;justify-content:space-between;gap:10px;align-items:end}.dungeon-caption b{font-size:17px}.dungeon-caption span{font-size:12px;color:#d7e2ef}.lore-card{border-left:3px solid rgba(120,170,255,.7);background:linear-gradient(90deg,rgba(120,170,255,.08),rgba(255,255,255,.03))}.mood-line{margin-top:8px;padding:9px 11px;border-radius:12px;background:rgba(0,0,0,.16);color:#cfd9e7;line-height:1.7}
+.dungeon-caption{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;text-shadow:0 2px 12px #000;display:flex;justify-content:space-between;gap:10px;align-items:end}.dungeon-caption b{font-size:17px}.dungeon-caption span{font-size:12px;color:#d7e2ef}.event-visual{position:relative;border:1px solid rgba(217,173,74,.24);border-radius:18px;overflow:hidden;background:#071018;margin-bottom:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}.event-visual img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.event-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,10,15,.04),rgba(7,10,15,.42));pointer-events:none}.event-caption{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;display:flex;justify-content:space-between;align-items:end;gap:10px;text-shadow:0 2px 12px #000}.event-caption b{font-size:17px}.event-caption span{font-size:12px;color:#d7e2ef}.event-body{margin-top:8px;color:#cfd9e7;line-height:1.75}.event-meta{margin-top:8px;font-size:12px;color:#d8c896}.event-card{background:linear-gradient(180deg,rgba(120,170,255,.07),rgba(255,255,255,.02))}.lore-card{border-left:3px solid rgba(120,170,255,.7);background:linear-gradient(90deg,rgba(120,170,255,.08),rgba(255,255,255,.03))}.mood-line{margin-top:8px;padding:9px 11px;border-radius:12px;background:rgba(0,0,0,.16);color:#cfd9e7;line-height:1.7}
 
 @media(max-width:980px){.member{position:relative}.speech-bubble{font-size:13px;margin-top:6px}}
 
@@ -159,7 +159,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:ra
     <div class="brand-block">
       <div class="brand-kicker">Gray Wanderer</div>
       <h1>灰色の旅人</h1>
-      <div class="subtitle">WorldGen Edition v13.9 / home life + boot travel events</div>
+      <div class="subtitle">WorldGen Edition v14.1 / event illustrations</div>
     </div>
     <div class="top-status-bar" aria-label="冒険状況">
       <div class="top-stat"><span>年月日</span><b id="topDay">第1年1月1日</b></div>
@@ -436,22 +436,23 @@ function handleDateEvents(reason=''){
 function randomEvent(reason=''){
   ensureJournal().events++;
   const ev=pick(['merchant','vendetta','lost','ambush','rumor','campfire','foundCache','sickTraveler','oldMap','beastTracks','festival','blackCat','strangeDream','companionMoment','gateEcho']);
-  if(ev==='merchant'){let gain=rnd(35,120);game.gold+=gain;addLog(`突発イベント：行商人の護衛を手伝い、${gain}Gを受け取った。`,'good')}
-  if(ev==='vendetta'){game.infamy+=1;addLog('突発イベント：見知らぬ男が「かたき討ちだ」と名乗り、あなたの名を問いただした。悪名が少し広まった。','bad')}
-  if(ev==='lost'){game.fame+=1;addLog('突発イベント：迷子の巡礼者を町まで案内した。名声が上がった。','good')}
-  if(ev==='ambush'){addLog('突発イベント：不穏な影が近づいてくる。','bad'); if(!battle&&!travelState) startBattle(Math.max(1,town().danger),()=>renderAll())}
-  if(ev==='rumor'){addLog('突発イベント：酒場で灰の欠片に関する新しい噂を聞いた。','goldtxt')}
-  if(ev==='campfire'){let cs=activeCompanions();if(cs.length){let c=pick(cs);changeTrust(c,1);addLog(`野営の火を囲み、${c.name}と短い昔話を交わした。信頼が少し深まった。`,'bluetxt')}else addLog('突発イベント：夜営の火が妙に青く揺れた。古い魔力の気配がする。','purpletxt')}
-  if(ev==='foundCache'){let gain=rnd(18,75);game.gold+=gain;addLog(`突発イベント：崩れた道標の下から古い小銭袋を見つけた。<span class="goldtxt">+${gain}G</span>`,'good')}
-  if(ev==='sickTraveler'){if((game.supplies?.herb||0)>0){game.supplies.herb--;game.fame+=1;addLog('突発イベント：病の旅人に薬草を分けた。名声が上がった。','good')}else addLog('突発イベント：道端で病の旅人に出会ったが、分けられる薬草がなかった。','bad')}
-  if(ev==='oldMap'){if(chance(.45)){let it=genItem(Math.max(1,town().danger));game.inventory.push(it);addLog(`突発イベント：古地図の印を辿り、${itemLine(it)} を見つけた。`,'goldtxt')}else addLog('突発イベント：古地図を拾った。次の依頼で役立つかもしれない。','goldtxt')}
-  if(ev==='beastTracks'){addLog('突発イベント：街道脇に巨大な獣の足跡が続いている。次の戦いは近いかもしれない。','bad'); if(chance(.35)&&!battle&&!travelState)startBattle(Math.max(1,town().danger+1),()=>renderAll())}
-  if(ev==='festival'){let cost=Math.min(game.gold,rnd(10,35));game.gold-=cost;game.fame+=1;activeCompanions().forEach(c=>changeTrust(c,.5));addLog(`突発イベント：小さな祭りに立ち寄った。酒と歌に${cost}Gを使い、名声と仲間の信頼が少し上がった。`,'good')}
-  if(ev==='blackCat'){addLog(chance(.5)?'突発イベント：黒猫が道を横切った。なぜか次の一歩が軽い。':'突発イベント：黒猫が振り返り、あなたの影だけをじっと見つめていた。','purpletxt')}
-  if(ev==='strangeDream'){game.xp+=rnd(8,22);addLog('突発イベント：奇妙な夢を見た。見知らぬ迷宮の構造が頭に残っている。経験値を少し得た。','purpletxt')}
-  if(ev==='companionMoment'){let cs=activeCompanions();if(cs.length){let c=pick(cs);changeTrust(c,1.5);addLog(`突発イベント：${c.name}が危うい足場で手を貸してくれた。信頼が上がった。`,'good')}else addLog('突発イベント：風に混じって、誰かの笑い声が聞こえた気がした。','purpletxt')}
-  if(ev==='gateEcho'){if(game.worldHistory&&game.worldHistory.length>1)addLog('突発イベント：ワールドゲートの余韻が空気を震わせ、別世界の町の鐘がかすかに聞こえた。','purpletxt');else addLog('突発イベント：遠くで鐘のような音がした。まだ見ぬ世界が呼んでいる。','purpletxt')}
+  if(ev==='merchant'){let gain=rnd(35,120);game.gold+=gain;const txt=`突発イベント：行商人の護衛を手伝い、${gain}Gを受け取った。`;setEventScene('merchant','街道の行商人',txt);addLog(txt,'good')}
+  if(ev==='vendetta'){const txt='突発イベント：見知らぬ男が「かたき討ちだ」と名乗り、あなたの名を問いただした。悪名が少し広まった。';game.infamy+=1;setEventScene('road','街道の不穏な遭遇',txt);addLog(txt,'bad')}
+  if(ev==='lost'){const txt='突発イベント：迷子の巡礼者を町まで案内した。名声が上がった。';game.fame+=1;setEventScene('road','巡礼者との出会い',txt);addLog(txt,'good')}
+  if(ev==='ambush'){const txt='突発イベント：不穏な影が近づいてくる。';setEventScene('road','街道の襲撃前',txt);addLog(txt,'bad'); if(!battle&&!travelState) startBattle(Math.max(1,town().danger),()=>renderAll())}
+  if(ev==='rumor'){const txt='突発イベント：酒場で灰の欠片に関する新しい噂を聞いた。';setEventScene('companion','酒場での噂話',txt);addLog(txt,'goldtxt')}
+  if(ev==='campfire'){let cs=activeCompanions();if(cs.length){let c=pick(cs);changeTrust(c,1);const txt=`野営の火を囲み、${c.name}と短い昔話を交わした。信頼が少し深まった。`;setEventScene('camp','焚き火を囲む夜',txt);addLog(`突発イベント：${txt}`,'bluetxt')}else{const txt='突発イベント：夜営の火が妙に青く揺れた。古い魔力の気配がする。';setEventScene('camp','静かな野営',txt);addLog(txt,'purpletxt')}}
+  if(ev==='foundCache'){let gain=rnd(18,75);game.gold+=gain;const txt=`突発イベント：崩れた道標の下から古い小銭袋を見つけた。<span class="goldtxt">+${gain}G</span>`;setEventScene('treasure','道端の小さな宝',txt.replace(/<[^>]+>/g,''));addLog(txt,'good')}
+  if(ev==='sickTraveler'){if((game.supplies?.herb||0)>0){game.supplies.herb--;game.fame+=1;const txt='突発イベント：病の旅人に薬草を分けた。名声が上がった。';setEventScene('road','病の旅人',txt);addLog(txt,'good')}else{const txt='突発イベント：道端で病の旅人に出会ったが、分けられる薬草がなかった。';setEventScene('road','助けを求める旅人',txt);addLog(txt,'bad')}}
+  if(ev==='oldMap'){if(chance(.45)){let it=genItem(Math.max(1,town().danger));game.inventory.push(it);const txt=`突発イベント：古地図の印を辿り、${it.name} を見つけた。`;setEventScene('treasure','古地図が示す場所',txt);addLog(`突発イベント：古地図の印を辿り、${itemLine(it)} を見つけた。`,'goldtxt')}else{const txt='突発イベント：古地図を拾った。次の依頼で役立つかもしれない。';setEventScene('road','拾われた古地図',txt);addLog(txt,'goldtxt')}}
+  if(ev==='beastTracks'){const txt='突発イベント：街道脇に巨大な獣の足跡が続いている。次の戦いは近いかもしれない。';setEventScene('road','獣の足跡',txt);addLog(txt,'bad'); if(chance(.35)&&!battle&&!travelState)startBattle(Math.max(1,town().danger+1),()=>renderAll())}
+  if(ev==='festival'){let cost=Math.min(game.gold,rnd(10,35));game.gold-=cost;game.fame+=1;activeCompanions().forEach(c=>changeTrust(c,.5));const txt=`突発イベント：小さな祭りに立ち寄った。酒と歌に${cost}Gを使い、名声と仲間の信頼が少し上がった。`;setEventScene('merchant','街道沿いの祭り',txt);addLog(txt,'good')}
+  if(ev==='blackCat'){let txt=chance(.5)?'突発イベント：黒猫が道を横切った。なぜか次の一歩が軽い。':'突発イベント：黒猫が振り返り、あなたの影だけをじっと見つめていた。';setEventScene('road','黒猫の予兆',txt);addLog(txt,'purpletxt')}
+  if(ev==='strangeDream'){game.xp+=rnd(8,22);const txt='突発イベント：奇妙な夢を見た。見知らぬ迷宮の構造が頭に残っている。経験値を少し得た。';setEventScene('dungeon','夢に見た迷宮',txt);addLog(txt,'purpletxt')}
+  if(ev==='companionMoment'){let cs=activeCompanions();if(cs.length){let c=pick(cs);changeTrust(c,1.5);const txt=`突発イベント：${c.name}が危うい足場で手を貸してくれた。信頼が上がった。`;setEventScene('companion','仲間とのひととき',txt);addLog(txt,'good')}else{const txt='突発イベント：風に混じって、誰かの笑い声が聞こえた気がした。';setEventScene('companion','誰かの気配',txt);addLog(txt,'purpletxt')}}
+  if(ev==='gateEcho'){let txt=(game.worldHistory&&game.worldHistory.length>1)?'突発イベント：ワールドゲートの余韻が空気を震わせ、別世界の町の鐘がかすかに聞こえた。':'突発イベント：遠くで鐘のような音がした。まだ見ぬ世界が呼んでいる。';setEventScene('gate','異界の残響',txt);addLog(txt,'purpletxt')}
 }
+
 function companionAtk(c){return (c.baseAtk??c.atk??0)+(c.weapon?.atk||0)+(c.armor?.atk||0)}
 function companionDef(c){return (c.baseDef??c.def??0)+(c.weapon?.def||0)+(c.armor?.def||0)}
 function companionMaxHp(c){return (c.baseHp??c.hp??0)+(c.weapon?.hp||0)+(c.armor?.hp||0)}
@@ -536,7 +537,7 @@ function openWorldGate(seed){
   activeQuest=null;battle=null;dungeonRun=null;travelState=null;travelTickId++;
   if(travelTimer){clearTimeout(travelTimer);travelTimer=null}
   currentView='town';
-  addLog(`ワールドゲートが開いた。世界「${seed}」へ渡った。`,'purpletxt');
+  setEventScene('gate','ワールドゲート','世界「'+seed+'」へ渡った。古い門の向こうで、別の空気が待っている。');addLog(`ワールドゲートが開いた。世界「${seed}」へ渡った。`,'purpletxt');
   addLog('地形、町、迷宮、市場、募集仲間が別世界として再生成された。旅団と所持品は維持されている。','goldtxt');
   checkHomecomingEvents();
   renderAll();
@@ -561,7 +562,7 @@ function buyHouse(){
   game.gold-=cost;
   const h={seed:game.seed,worldName:game.seed,townId:game.town,townName:town().name,rank:'小さな家',boughtDay:game.day,isHomeWorld:isHomeWorldSeed(game.seed)};
   game.homes.push(h);game.home=h;
-  addLog(`${town().name}に小さな家を購入した。${worldLabel(game.seed)}に帰る場所ができた。<span class="goldtxt">-${cost}G</span>`,'good');
+  setEventScene('home',town().name+'の新しい家',`${town().name}に小さな家を購入した。${worldLabel(game.seed)}に帰る場所ができた。`);addLog(`${town().name}に小さな家を購入した。${worldLabel(game.seed)}に帰る場所ができた。<span class="goldtxt">-${cost}G</span>`,'good');
   renderAll();
 }
 function marryCompanion(i){
@@ -573,7 +574,7 @@ function marryCompanion(i){
   game.spouses.push(c.id);
   if(!game.spouseId)game.spouseId=c.id;
   c.married=true;c.spouse=true;
-  addLog(`${c.name}と誓いを交わした。世界を越えても続く絆が結ばれた。`,'goldtxt');
+  setEventScene('home',c.name+'との誓い',`${c.name}と誓いを交わした。世界を越えても続く絆が結ばれた。`);addLog(`${c.name}と誓いを交わした。世界を越えても続く絆が結ばれた。`,'goldtxt');
   changeTrust(c,5);
   renderAll();
 }
@@ -584,7 +585,7 @@ function leaveSpouseHome(i){
   const h=currentHome();
   if(!h){addLog('この町に家がないため、留守番させられない。','bad');return}
   c.atHome=true;c.homeSeed=game.seed;c.homeTownId=game.town;c.homeTownName=town().name;c.homePortrait=c.homePortrait||c.portrait;
-  addLog(`${c.name}は${town().name}の家で留守番することになった。帰宅時に会える。`,'good');
+  setEventScene('home','留守を守る伴侶',`${c.name}は${town().name}の家で留守番することになった。帰宅時に会える。`);addLog(`${c.name}は${town().name}の家で留守番することになった。帰宅時に会える。`,'good');
   renderAll();
 }
 function bringSpouseAlong(i){
@@ -593,7 +594,7 @@ function bringSpouseAlong(i){
   if(c.homeSeed!==game.seed||c.homeTownId!==game.town){addLog(`${c.name}は別の家にいる。ワールドゲートでその世界へ戻ろう。`,'bad');return}
   if(activeCompanions().length>=3){addLog('同行中の仲間が3人いるため、これ以上は連れていけない。','bad');return}
   c.atHome=false;
-  addLog(`${c.name}が再び旅に同行する。`,'good');
+  setEventScene('home','再び旅支度',`${c.name}が再び旅に同行する。`);addLog(`${c.name}が再び旅に同行する。`,'good');
   renderAll();
 }
 function homeStayLabel(c){if(!c.atHome)return '同行中';return `${c.homeTownName||'どこかの家'}で留守番中`}
@@ -612,9 +613,9 @@ function checkCompanionTrustEvent(c){
 }
 
 
-function newGame(name,seed){world=makeWorld(seed||'sekai-'+Date.now().toString(36));ensureJapaneseTownNames();ensureJapaneseCompanionNames();game={name:name||'名もなき旅人',seed:world.seed,town:safeStartTownId(),day:1,gold:260,fame:0,infamy:0,level:1,xp:0,hp:82,baseHp:82,baseAtk:9,baseDef:3,weapon:null,armor:null,inventory:[],goods:{spice:0,ore:0,herb:0,relic:0},supplies:{herb:0,antidote:0,food:0,horse:0,carriage:0,magicStone:0,holyWater:0,whetstone:0,beads:0},completed:0,companions:[],storyStep:0,storyFlags:{firstQuest:false,dungeonClear:false,reachedDangerTown:false},journal:{quests:[],chains:0,dungeonsCleared:0,dungeonBosses:0,hiddenRooms:0,trapsSolved:0,chestsOpened:0,roleActions:0,events:0},lastMusicScene:'town',lastTalk:null,worldHistory:[],worldSnapshots:{},homeWorldSeed:world.seed,homes:[],home:null,spouses:[],spouseId:null,lifeFlags:{}};activeQuest=null;battle=null;travelState=null;travelTickId++;if(travelTimer){clearTimeout(travelTimer);travelTimer=null}currentView='town';activeMusicScene=null;document.getElementById('log').innerHTML='';addLog(`世界「${world.seed}」が生成された。${world.towns.length}の町と街道が大陸に編まれている。`,'goldtxt');addLog('港の酒場で、古びた外套の語り部が「灰の兆し」を告げた。', 'goldtxt');addLog(`${town().name}から旅が始まった。初期の町は危険度${town().danger}に抑えられている。`);renderAll()}
+function newGame(name,seed){world=makeWorld(seed||'sekai-'+Date.now().toString(36));ensureJapaneseTownNames();ensureJapaneseCompanionNames();game={name:name||'名もなき旅人',seed:world.seed,town:safeStartTownId(),day:1,gold:260,fame:0,infamy:0,level:1,xp:0,hp:82,baseHp:82,baseAtk:9,baseDef:3,weapon:null,armor:null,inventory:[],goods:{spice:0,ore:0,herb:0,relic:0},supplies:{herb:0,antidote:0,food:0,horse:0,carriage:0,magicStone:0,holyWater:0,whetstone:0,beads:0},completed:0,companions:[],storyStep:0,storyFlags:{firstQuest:false,dungeonClear:false,reachedDangerTown:false},journal:{quests:[],chains:0,dungeonsCleared:0,dungeonBosses:0,hiddenRooms:0,trapsSolved:0,chestsOpened:0,roleActions:0,events:0},lastMusicScene:'town',lastTalk:null,worldHistory:[],worldSnapshots:{},homeWorldSeed:world.seed,homes:[],home:null,spouses:[],spouseId:null,lifeFlags:{},lastEventScene:{key:'road',title:'旅の始まり',text:'まだ見ぬ町と迷宮をめざし、灰色の旅人の歩みが始まった。',day:1,seed:world.seed,town:world.towns.find(t=>t.id===safeStartTownId())?.name||''}};activeQuest=null;battle=null;travelState=null;travelTickId++;if(travelTimer){clearTimeout(travelTimer);travelTimer=null}currentView='town';activeMusicScene=null;document.getElementById('log').innerHTML='';addLog(`世界「${world.seed}」が生成された。${world.towns.length}の町と街道が大陸に編まれている。`,'goldtxt');addLog('港の酒場で、古びた外套の語り部が「灰の兆し」を告げた。', 'goldtxt');addLog(`${town().name}から旅が始まった。初期の町は危険度${town().danger}に抑えられている。`);renderAll()}
 function saveGame(){rememberCurrentWorld();let worldState={towns:world.towns};localStorage.setItem(SAVE_KEY,JSON.stringify({seed:game.seed,game,activeQuest,worldState}));addLog('セーブした。','good')}
-function loadGame(){let s=localStorage.getItem(SAVE_KEY);if(!s){alert('セーブデータがありません。');return}let d=JSON.parse(s);world=makeWorld(d.seed||d.game.seed);if(d.worldState&&Array.isArray(d.worldState.towns)){for(const st of d.worldState.towns){let t=world.towns.find(x=>x.id===st.id);if(t){t.routes=st.routes||t.routes;t.recruits=(st.recruits||t.recruits).map(normalizeRecruit);t.goods=st.goods||t.goods;t.size=st.size||t.size;}}}ensureJapaneseTownNames();ensureJapaneseCompanionNames();game=d.game;if(!game.supplies)game.supplies={herb:0,antidote:0,food:0,horse:0,carriage:0,magicStone:0,holyWater:0,whetstone:0,beads:0};for(const k of ['herb','antidote','food','horse','carriage','magicStone','holyWater','whetstone','beads'])game.supplies[k]=game.supplies[k]||0;if(game.supplies.boots){game.supplies.food=(game.supplies.food||0)+game.supplies.boots;delete game.supplies.boots;}if(!game.companions)game.companions=[];game.companions=game.companions.map(normalizeRecruit).map(normalizeCompanionGear);ensureJapaneseCompanionNames();if(game.storyStep==null)game.storyStep=0;if(!game.storyFlags)game.storyFlags={firstQuest:false,dungeonClear:false,reachedDangerTown:false};if(!('lastTalk' in game))game.lastTalk=null;if(!Array.isArray(game.worldHistory))game.worldHistory=[];if(!game.worldSnapshots)game.worldSnapshots={};if(!game.homeWorldSeed)game.homeWorldSeed=game.seed;if(!Array.isArray(game.homes)){game.homes=[];if(game.home)game.homes.push({...game.home,seed:game.home.seed||game.seed,worldName:game.home.worldName||game.seed});}if(!Array.isArray(game.spouses)){game.spouses=[];if(game.spouseId)game.spouses=[game.spouseId];}if(!('home' in game))game.home=null;if(!('spouseId' in game))game.spouseId=null;if(!game.lifeFlags)game.lifeFlags={};ensureJournal();activeQuest=d.activeQuest;battle=null;travelState=null;travelTickId++;if(travelTimer){clearTimeout(travelTimer);travelTimer=null}currentView='town';activeMusicScene=null;document.getElementById('startScreen').style.display='none';addLog('セーブデータを読み込んだ。','good');renderAll()}
+function loadGame(){let s=localStorage.getItem(SAVE_KEY);if(!s){alert('セーブデータがありません。');return}let d=JSON.parse(s);world=makeWorld(d.seed||d.game.seed);if(d.worldState&&Array.isArray(d.worldState.towns)){for(const st of d.worldState.towns){let t=world.towns.find(x=>x.id===st.id);if(t){t.routes=st.routes||t.routes;t.recruits=(st.recruits||t.recruits).map(normalizeRecruit);t.goods=st.goods||t.goods;t.size=st.size||t.size;}}}ensureJapaneseTownNames();ensureJapaneseCompanionNames();game=d.game;if(!game.supplies)game.supplies={herb:0,antidote:0,food:0,horse:0,carriage:0,magicStone:0,holyWater:0,whetstone:0,beads:0};for(const k of ['herb','antidote','food','horse','carriage','magicStone','holyWater','whetstone','beads'])game.supplies[k]=game.supplies[k]||0;if(game.supplies.boots){game.supplies.food=(game.supplies.food||0)+game.supplies.boots;delete game.supplies.boots;}if(!game.companions)game.companions=[];game.companions=game.companions.map(normalizeRecruit).map(normalizeCompanionGear);ensureJapaneseCompanionNames();if(game.storyStep==null)game.storyStep=0;if(!game.storyFlags)game.storyFlags={firstQuest:false,dungeonClear:false,reachedDangerTown:false};if(!('lastTalk' in game))game.lastTalk=null;if(!Array.isArray(game.worldHistory))game.worldHistory=[];if(!game.worldSnapshots)game.worldSnapshots={};if(!game.homeWorldSeed)game.homeWorldSeed=game.seed;if(!Array.isArray(game.homes)){game.homes=[];if(game.home)game.homes.push({...game.home,seed:game.home.seed||game.seed,worldName:game.home.worldName||game.seed});}if(!Array.isArray(game.spouses)){game.spouses=[];if(game.spouseId)game.spouses=[game.spouseId];}if(!('home' in game))game.home=null;if(!('spouseId' in game))game.spouseId=null;if(!game.lifeFlags)game.lifeFlags={};if(!game.lastEventScene)game.lastEventScene={key:'road',title:'旅の続き',text:'旅の足音は、今日もどこかの街道へ続いている。',day:game.day,seed:game.seed,town:town().name};ensureJournal();activeQuest=d.activeQuest;battle=null;travelState=null;travelTickId++;if(travelTimer){clearTimeout(travelTimer);travelTimer=null}currentView='town';activeMusicScene=null;document.getElementById('startScreen').style.display='none';addLog('セーブデータを読み込んだ。','good');renderAll()}
 function storyInfo(){const steps=[{title:'灰の兆し',text:'港や森で、古い封印が緩み始めたという噂が広がっている。まずはギルドで仕事をこなし、旅人として信用を得よう。',goal:'依頼を1件完了する'},{title:'欠片の導き',text:'語り部は、異変の中心を指す「灰の欠片」が近郊迷宮に眠ると話した。迷宮を一度調べてみよう。',goal:'近郊の迷宮を1回探索する'},{title:'危険地帯への道',text:'手にした欠片は、より危険な土地へ進めと脈打っている。危険度3以上の町へ向かい、異変の気配を確かめよう。',goal:'危険度3以上の町に到達する'},{title:'旅は続く',text:'封印の綻びは世界各地に連なっている。今は仲間を集め、依頼や探索で力を蓄えよう。物語の続きは、次の章で描かれる。',goal:'自由に冒険を続ける'}];return steps[Math.min(game.storyStep||0,steps.length-1)]}
 function checkStoryProgress(trigger){if(!game) return; if(game.storyStep===0 && game.completed>=1){game.storyStep=1;game.storyFlags.firstQuest=true;addLog('語り部はあなたを認め、「灰の欠片は近郊迷宮にある」と告げた。','goldtxt')}else if(game.storyStep===1 && trigger==='dungeon'){game.storyStep=2;game.storyFlags.dungeonClear=true;addLog('迷宮で鈍く光る灰色の欠片を見つけた。欠片はより危険な地を指している。','goldtxt')}else if(game.storyStep===2 && town().danger>=3){game.storyStep=3;game.storyFlags.reachedDangerTown=true;addLog(`危険な土地 ${town().name} に足を踏み入れた。欠片はさらに遠くを指している。`,'goldtxt')}}
 function levelCheck(){
@@ -717,8 +718,21 @@ function dungeonVisualHTML(theme,depth=0,active=false){
   const activeText=active?'探索中':'入口';
   return `<div class="dungeon-visual"><img src="${src}" alt="${title}" loading="lazy"><div class="dungeon-caption"><div><b>${title}</b><br><span>${depthLine} / ${activeText}</span></div><span>${theme.motif||'DUNGEON'}</span></div></div>`;
 }
+const EVENT_IMAGES={road:'assets/events/travel_road.webp',camp:'assets/events/campfire.webp',merchant:'assets/events/merchant.webp',dungeon:'assets/events/dungeon.webp',treasure:'assets/events/treasure.webp',companion:'assets/events/companion.webp',home:'assets/events/home.webp',gate:'assets/events/gate.webp'};
+function formatDateFromDay(day){let d=(day||1)-1;let y=1+Math.floor(d/360);let m=1+Math.floor((d%360)/30);let dd=1+(d%30);return `第${y}年 ${m}月 ${dd}日`}
+function setEventScene(key,title,text){if(!game)return;game.lastEventScene={key,title,text,day:game.day,seed:game.seed,town:town()?.name||''}}
+function eventSceneHTML(fallbackKey='',fallbackTitle='',fallbackText='',allowedKeys=[]){
+  const scene=game?.lastEventScene||null;
+  const canUse=!!(scene&&EVENT_IMAGES[scene.key]&&(!allowedKeys.length||allowedKeys.includes(scene.key)));
+  const key=canUse?scene.key:fallbackKey;
+  if(!key||!EVENT_IMAGES[key])return '';
+  const title=canUse?(scene.title||fallbackTitle):fallbackTitle;
+  const text=canUse?(scene.text||fallbackText):fallbackText;
+  const meta=canUse?`${scene.town||town()?.name||''} / ${formatDateFromDay(scene.day||game?.day||1)}`:`${town()?.name||''} / ${formatDate()}`;
+  return `<div class="card event-card"><div class="event-visual"><img src="${EVENT_IMAGES[key]}" alt="${title}" loading="lazy"><div class="event-caption"><div><b>${title}</b><br><span>${meta}</span></div><span>${(key||'').toUpperCase()}</span></div></div><div class="event-body">${text}</div></div>`;
+}
 
-function renderTown(v){let inn=30+game.level*6;let recruits=town().recruits||[];let story=storyInfo();let mood=townMoodText(), one=townOneLiner();v.innerHTML=`${townVisualHTML(town())}<div class="card lore-card"><div class="card-title">${town().name}の空気</div><div class="small">${mood}</div><div class="mood-line">${one}</div></div><div class="card"><div class="card-title">${town().name}で何をする？</div><div class="small">景観：${BJPN[town().biome]} / 規模：${townSizeLabel(town().size)} / ${timeBand()}</div><div class="choice-grid"><button class="btn gold" onclick="setView('guild')">ギルドで依頼を見る</button><button class="btn" onclick="setView('world')">世界地図を見る</button><button class="btn red" onclick="setView('dungeon')">近郊の迷宮へ</button><button class="btn" onclick="setView('journal')">冒険者手帳</button><button class="btn purple" onclick="setView('gate')">ワールドゲート</button><button class="btn green" onclick="restAtInn()">宿屋で休む（${inn}G）</button><button class="btn" onclick="setView('life')">家と絆</button></div></div><div class="card"><div class="card-title">旅の導き：${story.title}</div><div class="small">${story.text}<br><span class="goldtxt">現在の目標：${story.goal}</span></div></div><div class="card"><div class="card-title">暦</div><div class="small">今日は ${formatDate()}。毎月1日は月初市、10日はギルド評議会、15日は巡回行商、25日は賞金首の噂が発生します。</div></div><div class="card"><div class="card-title">町の噂</div><div class="small">${rumor()}<br>${one}</div></div><div class="card"><div class="card-title">酒場の募集</div><div class="small">この町では ${recruits.length?recruits.map(r=>`${r.name}（${r.role}）`).join(' / '):'今は募集がない'} が仲間を探している。</div><div class="row" style="margin-top:8px"><button class="btn gold" onclick="setView('party')">仲間を見る</button></div></div>`}
+function renderTown(v){let inn=30+game.level*6;let recruits=town().recruits||[];let story=storyInfo();let mood=townMoodText(), one=townOneLiner();const recentEvent=eventSceneHTML('road','直近の出来事','旅と人の流れは、今日もこの町に物語を運んでくる。',Object.keys(EVENT_IMAGES));v.innerHTML=`${townVisualHTML(town())}${recentEvent}<div class="card lore-card"><div class="card-title">${town().name}の空気</div><div class="small">${mood}</div><div class="mood-line">${one}</div></div><div class="card"><div class="card-title">${town().name}で何をする？</div><div class="small">景観：${BJPN[town().biome]} / 規模：${townSizeLabel(town().size)} / ${timeBand()}</div><div class="choice-grid"><button class="btn gold" onclick="setView('guild')">ギルドで依頼を見る</button><button class="btn" onclick="setView('world')">世界地図を見る</button><button class="btn red" onclick="setView('dungeon')">近郊の迷宮へ</button><button class="btn" onclick="setView('journal')">冒険者手帳</button><button class="btn purple" onclick="setView('gate')">ワールドゲート</button><button class="btn green" onclick="restAtInn()">宿屋で休む（${inn}G）</button><button class="btn" onclick="setView('life')">家と絆</button></div></div><div class="card"><div class="card-title">旅の導き：${story.title}</div><div class="small">${story.text}<br><span class="goldtxt">現在の目標：${story.goal}</span></div></div><div class="card"><div class="card-title">暦</div><div class="small">今日は ${formatDate()}。毎月1日は月初市、10日はギルド評議会、15日は巡回行商、25日は賞金首の噂が発生します。</div></div><div class="card"><div class="card-title">町の噂</div><div class="small">${rumor()}<br>${one}</div></div><div class="card"><div class="card-title">酒場の募集</div><div class="small">この町では ${recruits.length?recruits.map(r=>`${r.name}（${r.role}）`).join(' / '):'今は募集がない'} が仲間を探している。</div><div class="row" style="margin-top:8px"><button class="btn gold" onclick="setView('party')">仲間を見る</button></div></div>`}
 function rumor(){let t=town(), list=[`${t.name}の近くには、世界シードから決まる迷宮が眠っている。`,`街道は町と町を結び、配達や護衛の成否を左右する。`,`危険度の高い町ほど、依頼報酬と装備ドロップの質が上がりやすい。`,`良い仲間を雇えば、戦闘がかなり安定する。`];return pick(list)}
 function restAtInn(){let c=30+game.level*6;if(game.gold<c)return addLog('宿代が足りない。','bad');game.gold-=c;game.hp=maxHp();advanceDay();(game.companions||[]).forEach(c=>{c.currentHp=c.hp;ensureCompanionResource(c);if(companionMaxMp(c)>0)c.currentMp=companionMaxMp(c)});addLog(`宿で休んだ。HPとMPが回復した。<span class="goldtxt">-${c}G</span>`);game.companions.forEach(c=>changeTrust(c,.5));addLog('仲間たちも傷を癒やし、魔力を取り戻した。','good');renderAll()}
 function roadPairs(){let set=new Set(), arr=[];for(const a of world.towns){for(const rid of a.routes){const b=world.towns.find(t=>t.id===rid);if(!b)continue;const key=[a.id,b.id].sort().join('-');if(set.has(key))continue;set.add(key);arr.push([a,b]);}}return arr}
@@ -856,7 +870,7 @@ function finishQuest(){
   if(next){ensureJournal().chains++;activeQuest=next;addLog(`依頼は新たな手がかりにつながった。「${next.title}」が発生した。`,'goldtxt');currentView='guild'}
   renderAll()
 }
-function arriveAt(dest,to){showTransition(`${to.name}に到着`,()=>{game.town=dest;addLog(`${to.name}に到着した。`);checkHomecomingEvents();checkStoryProgress('arrive');if(activeQuest&&['配達','護衛','密輸'].includes(activeQuest.type)&&activeQuest.dest===dest){addLog(`目的地に到着した。ギルドで依頼を完了できる。`,'goldtxt');currentView='guild'}renderAll()})}
+function arriveAt(dest,to){showTransition(`${to.name}に到着`,()=>{game.town=dest;setEventScene('road',`${to.name}に到着`,`${to.name}に到着した。旅の空気が少し変わる。`);addLog(`${to.name}に到着した。`);checkHomecomingEvents();checkStoryProgress('arrive');if(activeQuest&&['配達','護衛','密輸'].includes(activeQuest.type)&&activeQuest.dest===dest){addLog(`目的地に到着した。ギルドで依頼を完了できる。`,'goldtxt');currentView='guild'}renderAll()})}
 function beginTravelTick(){
   if(travelTimer){clearTimeout(travelTimer);travelTimer=null}
   const myTick=++travelTickId;
@@ -892,6 +906,7 @@ function travel(dest){
   risk=Math.max(.04,risk);
   travelState={fromId:from.id,toId:to.id,fromName:from.name,toName:to.name,start:Date.now(),duration:Math.max(1500,Math.min(7200,dist*520*mode.speed)),progress:0,dist,mode,encounter:chance(risk),encounterAt:.35+Math.random()*.45,resolved:false,tier:Math.max(from.danger,to.danger),found:chance(.25)?rnd(18,70):0};
   currentView='world';
+  setEventScene('road',`${from.name}から${to.name}へ`,routeMoodText(from,to,0));
   addLog(`${to.name}へ向けて街道を進み始めた。${routeMoodText(from,to,0)}`);
   advanceDay();
   renderAll();
@@ -904,6 +919,7 @@ function finishTravel(forceEncounter=false){
   if(travelTimer){clearTimeout(travelTimer);travelTimer=null}
   travelState=null;
   if(forceEncounter || st.encounter){
+    setEventScene('road','街道の襲撃',`${to.name}へ向かう街道で襲撃を受けた。`);
     addLog(`${to.name}へ向かう街道で襲撃を受けた。`, 'bad');
     // 移動状態を確実に解除してから、次の描画フレームで戦闘へ入る
     setTimeout(()=>startBattle(st.tier,()=>arriveAt(st.toId,to)),0);
@@ -922,7 +938,7 @@ function renderTravel(v){
   let x1=(from.x+.5)/world.width*100, y1=(from.y+.5)/world.height*100, x2=(to.x+.5)/world.width*100, y2=(to.y+.5)/world.height*100;
   let mx=x1+(x2-x1)*p, my=y1+(y2-y1)*p;
   let mode=st.mode||travelMode();
-  v.innerHTML=`<div class="travelbox"><div class="card-title">移動中：${from.name} → ${to.name}</div><div class="travel-status"><div class="travel-icon ${mode.cls}">${mode.icon}</div><div><div><b>${mode.label}</b></div><div class="travel-note">${routeMoodText(from,to,p)}</div>${travelModsHTML()}</div></div><div class="progress"><span style="width:${Math.floor(p*100)}%"></span></div><div class="small" style="margin-top:6px">進行度：${Math.floor(p*100)}% / 距離 ${Math.ceil(st.dist)}</div></div><div class="mapwrap"><div class="map">${cells}</div><svg class="roadsvg" viewBox="0 0 100 100" preserveAspectRatio="none">${roads}</svg><svg class="townsvg" viewBox="0 0 100 100" preserveAspectRatio="none">${townsSvg}</svg><svg class="movesvg" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><text x="${mx}" y="${my}" font-size="4" text-anchor="middle" dominant-baseline="middle">${mode.icon}</text></svg></div>`
+  const travelScene=eventSceneHTML('road',`${from.name}から${to.name}への旅路`,routeMoodText(from,to,p),['road','camp','merchant','companion','treasure']);v.innerHTML=`${travelScene}<div class="travelbox"><div class="card-title">移動中：${from.name} → ${to.name}</div><div class="travel-status"><div class="travel-icon ${mode.cls}">${mode.icon}</div><div><div><b>${mode.label}</b></div><div class="travel-note">${routeMoodText(from,to,p)}</div>${travelModsHTML()}</div></div><div class="progress"><span style="width:${Math.floor(p*100)}%"></span></div><div class="small" style="margin-top:6px">進行度：${Math.floor(p*100)}% / 距離 ${Math.ceil(st.dist)}</div></div><div class="mapwrap"><div class="map">${cells}</div><svg class="roadsvg" viewBox="0 0 100 100" preserveAspectRatio="none">${roads}</svg><svg class="townsvg" viewBox="0 0 100 100" preserveAspectRatio="none">${townsSvg}</svg><svg class="movesvg" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><text x="${mx}" y="${my}" font-size="4" text-anchor="middle" dominant-baseline="middle">${mode.icon}</text></svg></div>`
 }
 
 const dungeonThemes={
@@ -942,7 +958,7 @@ function startDungeonRun(){
   currentView='dungeon';
   setMusicScene('dungeon');
   showTransition(`${theme.name}へ入る`);
-  addLog(`${theme.name}の探索を開始した。${dungeonSenseText(theme,0)}`,'goldtxt');
+  setEventScene('dungeon',theme.name,`${theme.name}の探索を開始した。${dungeonSenseText(theme,0)}`);addLog(`${theme.name}の探索を開始した。${dungeonSenseText(theme,0)}`,'goldtxt');
   renderAll();
 }
 function dungeonRewardGold(min=20,max=80){let found=rnd(min,max)+town().danger*18+dungeonRun.depth*12;game.gold+=found;return found}
@@ -964,7 +980,7 @@ function dungeonChoice(action){
       addLog(`${dungeonEventText(theme,label,'search')} 隠された金貨を見つけた。<span class="goldtxt">+${found}G</span>`,'good');
     }else if(roll<.36){
       let it=genItem(town().danger+dungeonRun.depth);game.inventory.push(it);ensureJournal().chestsOpened++;
-      addLog(`${dungeonEventText(theme,label,'search')} 錆びた宝箱から ${itemLine(it)} を見つけた。`,'purpletxt');
+      setEventScene('treasure','迷宮の宝箱',`${label}で宝箱を見つけた。`);addLog(`${dungeonEventText(theme,label,'search')} 錆びた宝箱から ${itemLine(it)} を見つけた。`,'purpletxt');
       dungeonRun.loot=true;
     }else if(roll<.53){
       if(partyHasRole('シーフ')||partyHasRole('忍者')){
@@ -979,7 +995,7 @@ function dungeonChoice(action){
     }else if(roll<.68){
       ensureJournal().hiddenRooms++;
       let it=genItem(town().danger+dungeonRun.depth+1);game.inventory.push(it);
-      addLog(`${label}の壁石がわずかに浮いている。押し込むと隠し部屋が開き、${itemLine(it)} を発見した。`,'goldtxt');
+      setEventScene('treasure','隠し部屋の発見',`${label}の壁石の奥に隠し部屋を見つけた。`);addLog(`${label}の壁石がわずかに浮いている。押し込むと隠し部屋が開き、${itemLine(it)} を発見した。`,'goldtxt');
     }else{
       addLog(`${dungeonEventText(theme,label,'search')} だが、目立つものはなかった。`);
     }
@@ -987,22 +1003,22 @@ function dungeonChoice(action){
     return;
   }
   if(action==='disarm')return dungeonRoleAction('シーフ','罠解除',()=>{
-    ensureJournal().trapsSolved++;let found=dungeonRewardGold(20,65);addLog(`シーフが床の圧板を外した。隠し通路から<span class="goldtxt">${found}G</span>を回収した。`,'good')
+    ensureJournal().trapsSolved++;let found=dungeonRewardGold(20,65);setEventScene('dungeon','罠解除','シーフが床の圧板を外し、隠し通路を切り開いた。');addLog(`シーフが床の圧板を外した。隠し通路から<span class="goldtxt">${found}G</span>を回収した。`,'good')
   });
   if(action==='scout')return dungeonRoleAction('忍者','偵察',()=>{
-    dungeonRun.flags.scouted=true;ensureJournal().roleActions++;addLog('忍者が影に溶け、先の敵配置を探った。次の前進で敵に遭遇しにくくなる。','bluetxt')
+    dungeonRun.flags.scouted=true;ensureJournal().roleActions++;setEventScene('dungeon','忍者の偵察','忍者が影に溶け、先の敵配置を探った。');addLog('忍者が影に溶け、先の敵配置を探った。次の前進で敵に遭遇しにくくなる。','bluetxt')
   });
   if(action==='decipher')return dungeonRoleAction('魔法使い','封印解読',()=>{
-    dungeonRun.flags.deciphered=true;ensureJournal().roleActions++;game.xp+=18;addLog('魔法使いが壁面の古語を読み解いた。封印の癖が分かり、経験値を得た。','purpletxt')
+    dungeonRun.flags.deciphered=true;ensureJournal().roleActions++;game.xp+=18;setEventScene('dungeon','封印解読','魔法使いが壁面の古語を読み解いた。');addLog('魔法使いが壁面の古語を読み解いた。封印の癖が分かり、経験値を得た。','purpletxt')
   });
   if(action==='bless')return dungeonRoleAction('司祭','祈祷',()=>{
-    dungeonRun.flags.blessed=true;ensureJournal().roleActions++;game.hp=Math.min(maxHp(),game.hp+rnd(10,22));addLog('司祭の祈りで湿った闇が退いた。主人公のHPが少し回復した。','good')
+    dungeonRun.flags.blessed=true;ensureJournal().roleActions++;game.hp=Math.min(maxHp(),game.hp+rnd(10,22));setEventScene('dungeon','祈祷の光','司祭の祈りで湿った闇が退いた。');addLog('司祭の祈りで湿った闇が退いた。主人公のHPが少し回復した。','good')
   });
   if(action==='break')return dungeonRoleAction('戦士','瓦礫突破',()=>{
-    ensureJournal().roleActions++;let it=genItem(town().danger+dungeonRun.depth);game.inventory.push(it);addLog(`戦士が崩れた柱を押し退けた。奥の武具棚から ${itemLine(it)} を見つけた。`,'goldtxt')
+    ensureJournal().roleActions++;let it=genItem(town().danger+dungeonRun.depth);game.inventory.push(it);setEventScene('dungeon','瓦礫突破','戦士が崩れた柱を押し退けた。');addLog(`戦士が崩れた柱を押し退けた。奥の武具棚から ${itemLine(it)} を見つけた。`,'goldtxt')
   });
   if(action==='sense')return dungeonRoleAction('モンク','気配読み',()=>{
-    dungeonRun.flags.sensed=true;ensureJournal().roleActions++;addLog('モンクが呼吸を整え、迷宮の気配を読んだ。次の罠や奇襲を避けやすくなる。','good')
+    dungeonRun.flags.sensed=true;ensureJournal().roleActions++;setEventScene('dungeon','気配読み','モンクが呼吸を整え、迷宮の気配を読んだ。');addLog('モンクが呼吸を整え、迷宮の気配を読んだ。次の罠や奇襲を避けやすくなる。','good')
   });
   if(action==='advance'){
     let encounter=.48+town().danger*.06;
@@ -1045,14 +1061,14 @@ function completeDungeonRun(){
   let reward=160+town().danger*95+game.level*28+(dungeonRun.loot?35:0);
   game.gold+=reward;game.xp+=60+town().danger*34;
   const j=ensureJournal();j.dungeonsCleared++;j.dungeonBosses++;
-  addLog(`${theme.name}の守護者を退け、迷宮を踏破した。<span class="goldtxt">+${reward}G</span> / 経験値獲得。`,'good');
+  setEventScene('treasure',theme.name+'の踏破',`${theme.name}の守護者を退け、迷宮を踏破した。`);addLog(`${theme.name}の守護者を退け、迷宮を踏破した。<span class="goldtxt">+${reward}G</span> / 経験値獲得。`,'good');
   if(chance(.85)){let it=genItem(town().danger+4);game.inventory.push(it);j.chestsOpened++;addLog(`最深部の宝箱から ${itemLine(it)} を入手。`,'purpletxt')}
   checkStoryProgress('dungeon');levelCheck();dungeonRun=null;showTransition('町へ帰還');renderAll();
 }
 function renderDungeonView(v){
   let t=town(), theme=dungeonTheme(t);
   if(!dungeonRun||dungeonRun.townId!==t.id){
-    v.innerHTML=`${dungeonVisualHTML(theme,0,false)}<div class="card enemy"><div class="card-title">${t.name}近郊：${theme.name}</div><div class="small">${dungeonSenseText(theme,0)}<br>探索は複数段階で進み、調査・前進・職業別行動・撤退を選べます。最深部には守護者が待ちます。</div><div class="dungeon-steps">${theme.steps.map((s,i)=>`<div class="dungeon-step"><span class="dungeon-dot"></span><span>${i+1}. ${s}</span></div>`).join('')}</div><button class="btn red" onclick="startDungeonRun()">探索を開始する</button></div>`;
+    const dungeonSceneStart=eventSceneHTML('dungeon',theme.name,dungeonSenseText(theme,0),['dungeon','treasure']);v.innerHTML=`${dungeonSceneStart}${dungeonVisualHTML(theme,0,false)}<div class="card enemy"><div class="card-title">${t.name}近郊：${theme.name}</div><div class="small">${dungeonSenseText(theme,0)}<br>探索は複数段階で進み、調査・前進・職業別行動・撤退を選べます。最深部には守護者が待ちます。</div><div class="dungeon-steps">${theme.steps.map((s,i)=>`<div class="dungeon-step"><span class="dungeon-dot"></span><span>${i+1}. ${s}</span></div>`).join('')}</div><button class="btn red" onclick="startDungeonRun()">探索を開始する</button></div>`;
     return;
   }
   const roleButtons=[];
@@ -1062,7 +1078,7 @@ function renderDungeonView(v){
   if(partyHasRole('司祭'))roleButtons.push(`<button class="btn green" onclick="dungeonChoice('bless')">司祭：祈祷</button>`);
   if(partyHasRole('戦士'))roleButtons.push(`<button class="btn gold" onclick="dungeonChoice('break')">戦士：瓦礫突破</button>`);
   if(partyHasRole('モンク'))roleButtons.push(`<button class="btn" onclick="dungeonChoice('sense')">モンク：気配読み</button>`);
-  v.innerHTML=`${dungeonVisualHTML(theme,dungeonRun.depth,true)}<div class="card enemy"><div class="card-title">探索中：${theme.name}</div><div class="small">現在地点：${theme.steps[dungeonRun.depth]} / 深度 ${dungeonRun.depth+1}/${dungeonRun.maxDepth}<br>${dungeonSenseText(theme,dungeonRun.depth)}<br>職業別行動は仲間構成によって変わります。</div><div class="dungeon-steps">${theme.steps.map((s,i)=>`<div class="dungeon-step ${i<dungeonRun.depth?'done':i===dungeonRun.depth?'current':''}"><span class="dungeon-dot"></span><span>${i+1}. ${s}</span></div>`).join('')}</div><div class="choice-grid"><button class="btn gold" onclick="dungeonChoice('search')">周囲を調べる</button><button class="btn red" onclick="dungeonChoice('advance')">奥へ進む</button><button class="btn" onclick="dungeonChoice('retreat')">撤退する</button>${roleButtons.join('')}</div></div>`;
+  const dungeonScene=eventSceneHTML('dungeon',theme.name,dungeonSenseText(theme,dungeonRun.depth),['dungeon','treasure']);v.innerHTML=`${dungeonScene}${dungeonVisualHTML(theme,dungeonRun.depth,true)}<div class="card enemy"><div class="card-title">探索中：${theme.name}</div><div class="small">現在地点：${theme.steps[dungeonRun.depth]} / 深度 ${dungeonRun.depth+1}/${dungeonRun.maxDepth}<br>${dungeonSenseText(theme,dungeonRun.depth)}<br>職業別行動は仲間構成によって変わります。</div><div class="dungeon-steps">${theme.steps.map((s,i)=>`<div class="dungeon-step ${i<dungeonRun.depth?'done':i===dungeonRun.depth?'current':''}"><span class="dungeon-dot"></span><span>${i+1}. ${s}</span></div>`).join('')}</div><div class="choice-grid"><button class="btn gold" onclick="dungeonChoice('search')">周囲を調べる</button><button class="btn red" onclick="dungeonChoice('advance')">奥へ進む</button><button class="btn" onclick="dungeonChoice('retreat')">撤退する</button>${roleButtons.join('')}</div></div>`;
 }
 function exploreDungeon(){startDungeonRun()}
 function genItem(tier=1){let roll=rnd(1,100)+tier*4+game.level;let pref=prefixes[0];if(roll>112)pref=prefixes[5];else if(roll>92)pref=pick(prefixes.filter(x=>x.rarity==='epic'));else if(roll>62)pref=pick(prefixes.filter(x=>x.rarity==='rare'));let type=chance(.55)?'weapon':'armor',base=pick(itemBases[type]);return{id:String(Date.now()+Math.random()),type,name:`${pref.n}${base}`,rarity:pref.rarity,atk:type==='weapon'?rnd(3,7)+tier*2+pref.atk:Math.max(0,pref.atk-2),def:type==='armor'?rnd(2,6)+tier*2+pref.def:Math.max(0,pref.def-2),hp:pref.hp+(type==='armor'?rnd(3,10):0),value:Math.floor((type==='weapon'?55:48)*(tier+1)*pref.value+rnd(0,25))}}
@@ -1103,11 +1119,11 @@ function companionTalk(i){
   if(game.infamy>game.fame+3)lines.push(female?`${c.name}「悪名が広がってる。次の門番は甘くないかも。」`:`${c.name}「悪名が広がっている。次の町では気をつけた方がいい。」`);
   if(game.fame>game.infamy+3)lines.push(female?`${c.name}「名声が先に歩いているわ。うまく使いましょう。」`:`${c.name}「名声は扉を開く。ギルドの扱いも変わるはずだ。」`);
   let line=pick(lines);
-  game.lastTalk={id:c.id,text:line};
+  game.lastTalk={id:c.id,text:line};setEventScene('companion',c.name+'との会話',line.replace(/<[^>]+>/g,''));
   addLog(line,'bluetxt');
   let v=document.getElementById('view');if(currentView==='party')renderParty(v)
 }
-function hireCompanion(i){let recruits=town().recruits||[];let c=recruits[i];if(!c)return;if(activeCompanions().length>=3){addLog('同行中の仲間が3人いるため、これ以上は雇えない。','bad');return}if(game.gold<c.fee){addLog('契約金が足りない。','bad');return}game.gold-=c.fee;c=normalizeCompanionGear(normalizeRecruit(c));c.currentHp=companionMaxHp(c);game.companions.push(c);town().recruits.splice(i,1);addLog(`${c.name}（${c.role}）を仲間に迎えた。<span class="goldtxt">-${c.fee}G</span>`,'good');game.lastTalk={id:c.id,text:`${c.name}「契約成立だ。まずは旅の腕前を見せてもらおう。」`};renderAll()}
+function hireCompanion(i){let recruits=town().recruits||[];let c=recruits[i];if(!c)return;if(activeCompanions().length>=3){addLog('同行中の仲間が3人いるため、これ以上は雇えない。','bad');return}if(game.gold<c.fee){addLog('契約金が足りない。','bad');return}game.gold-=c.fee;c=normalizeCompanionGear(normalizeRecruit(c));c.currentHp=companionMaxHp(c);game.companions.push(c);town().recruits.splice(i,1);setEventScene('companion',c.name+'が仲間になった',`${c.name}（${c.role}）を仲間に迎えた。`);addLog(`${c.name}（${c.role}）を仲間に迎えた。<span class="goldtxt">-${c.fee}G</span>`,'good');game.lastTalk={id:c.id,text:`${c.name}「契約成立だ。まずは旅の腕前を見せてもらおう。」`};renderAll()}
 function dismissCompanion(i){let c=game.companions.splice(i,1)[0];if(!c)return;addLog(`${c.name}と別れた。`);game.hp=Math.min(game.hp,maxHp());renderAll()}
 
 function forceBattleRender(){
@@ -1216,12 +1232,12 @@ function renderWorldGate(v){
   const history=(game.worldHistory||[]).filter(w=>w.seed!==game.seed);
   const now=`<span class="gate-seed">${game.seed}</span> <span class="life-badge">${worldLabel(game.seed)}</span>`;
   if(!open){
-    v.innerHTML=`<div class="card enemy"><div class="card-title">ワールドゲート</div><div class="small">町外れの古い環状門は、まだ灰色の沈黙に包まれている。<br>${worldGateRequirementText()}<br>現在：依頼${game.completed||0}件 / 名声${game.fame||0}</div></div>`;
+    const gateScene=eventSceneHTML('gate','ワールドゲート','町外れの古い環状門は、まだ灰色の沈黙に包まれている。',['gate']);v.innerHTML=`${gateScene}<div class="card enemy"><div class="card-title">ワールドゲート</div><div class="small">町外れの古い環状門は、まだ灰色の沈黙に包まれている。<br>${worldGateRequirementText()}<br>現在：依頼${game.completed||0}件 / 名声${game.fame||0}</div></div>`;
     return;
   }
   const homeButton=!isHomeWorldSeed(game.seed)&&game.homeWorldSeed?`<button class="btn green" onclick="gateToHistory('${String(game.homeWorldSeed).replace(/'/g,"\'")}')">🏠 ホームワールドへ帰還</button>`:'';
   const historyHtml=history.length?history.map(w=>{let tags=[];if(isHomeWorldSeed(w.seed))tags.push('🏠 ホームワールド');else tags.push('🌐 別世界');let hs=homesForWorld(w.seed);if(hs.length)tags.push(`家あり：${hs.map(h=>h.townName).join(' / ')}`);return `<div class="item"><div><div class="item-name">${w.seed} ${tags.map(t=>`<span class="life-badge">${t}</span>`).join(' ')}</div><div class="small">記録地点：${w.name||'-'} / 記録日：${w.visitedAt||'-'}</div></div><button class="btn" onclick="gateToHistory('${String(w.seed).replace(/'/g,"\'")}')">戻る</button></div>`}).join(''):'<div class="small">まだ他の世界の記録はない。</div>';
-  v.innerHTML=`<div class="card purple-card"><div class="card-title">ワールドゲート</div><div class="small">現在の世界：${now}<br>別のシードを指定すると、旅団・所持金・装備・仲間を維持したまま、地形・町・迷宮・市場・募集仲間が別世界として再生成されます。家は世界と町に紐づいて保存されます。</div><label class="label">移動先シード</label><input id="gateSeedInput" maxlength="32" placeholder="例：golden-ruins / sekai-42"><div class="row" style="margin-top:8px"><button class="btn gold" onclick="gateToSeedInput()">別世界へ渡る</button><button class="btn" onclick="gateToSeedInput()">ランダム世界へ</button>${homeButton}</div></div><div class="card"><div class="card-title">訪問済み世界</div>${historyHtml}</div>`;
+  const gateScene=eventSceneHTML('gate','ワールドゲート','古い環状門は、世界と世界のあわいを静かに震わせている。',['gate']);v.innerHTML=`${gateScene}<div class="card purple-card"><div class="card-title">ワールドゲート</div><div class="small">現在の世界：${now}<br>別のシードを指定すると、旅団・所持金・装備・仲間を維持したまま、地形・町・迷宮・市場・募集仲間が別世界として再生成されます。家は世界と町に紐づいて保存されます。</div><label class="label">移動先シード</label><input id="gateSeedInput" maxlength="32" placeholder="例：golden-ruins / sekai-42"><div class="row" style="margin-top:8px"><button class="btn gold" onclick="gateToSeedInput()">別世界へ渡る</button><button class="btn" onclick="gateToSeedInput()">ランダム世界へ</button>${homeButton}</div></div><div class="card"><div class="card-title">訪問済み世界</div>${historyHtml}</div>`;
 }
 function renderLife(v){
   const cost=houseCost();
@@ -1230,7 +1246,7 @@ function renderLife(v){
   const allSpouses=spouses();
   const homeLines=allHomes.length?allHomes.map(h=>`<div class="item"><div><div class="item-name">${h.townName}の${h.rank} <span class="life-badge">${h.isHomeWorld?'🏠 ホームワールド':'🌐 別世界'}</span></div><div class="small">世界：${h.seed} / 購入日：第${Math.floor((h.boughtDay-1)/360)+1}年${Math.floor(((h.boughtDay-1)%360)/30)+1}月${((h.boughtDay-1)%30)+1}日</div></div></div>`).join(''):'<div class="small">まだ家を持っていない。</div>';
   const companionLines=(game.companions||[]).map((c,i)=>{const spouseMark=isSpouse(c)?' <span class="life-badge">伴侶</span>':'';const primary=game.spouseId===c.id?' <span class="life-badge">本命</span>':'';let actions=[];if((c.trust||0)>=90&&!isSpouse(c))actions.push(`<button class="btn gold" onclick="marryCompanion(${i})">結婚</button>`);if(isSpouse(c)&&game.spouseId!==c.id)actions.push(`<button class="btn" onclick="setPrimarySpouse('${String(c.id).replace(/'/g,"\'")}')">本命にする</button>`);if(isSpouse(c)&&!c.atHome)actions.push(`<button class="btn green" onclick="leaveSpouseHome(${i})">この家で留守番</button>`);if(isSpouse(c)&&c.atHome)actions.push(`<button class="btn gold" onclick="bringSpouseAlong(${i})">同行させる</button>`);return `<div class="item"><div><div class="item-name">${c.name}${spouseMark}${primary}</div><div class="small">${c.role} / 信頼 ${c.trust??10}/100（${trustLabel(c.trust??10)}） / ${homeStayLabel(c)}<br>${(c.trustEvents||[]).length?`発生済みイベント：${c.trustEvents.length}件`:'信頼40、70、90でイベントが発生します。'}</div></div><div class="row">${actions.join('')}</div></div>`}).join('')||'<div class="small">仲間がいない。</div>';
-  v.innerHTML=`<div class="card home-card"><div class="card-title">家と暮らし</div><div class="small">現在の世界：${game.seed} <span class="life-badge">${worldLabel(game.seed)}</span><br>この町の家：${home?`${home.townName}の${home.rank}`:'未購入'}<br>伴侶：${allSpouses.length?allSpouses.map(c=>c.name).join(' / '):'なし'}<br>本命伴侶：${spouse()?spouse().name:'未設定'}</div><div class="row" style="margin-top:8px">${home?'<button class="btn green" onclick="restAtInn()">自宅で休む</button>':`<button class="btn gold" onclick="buyHouse()">この町に家を買う（${cost}G）</button>`}</div></div><div class="card"><div class="card-title">所有する家</div>${homeLines}</div><div class="card"><div class="card-title">仲間との絆</div><div class="small">伴侶は複数可。家がある町では伴侶を留守番させられます。留守番中の仲間は戦闘には参加しません。</div>${companionLines}</div>`;
+  const lifeFallback=home?`${town().name}での暮らし`:'仲間との絆';const lifeText=home?'灯りのともる家は、長い旅のあいだにも帰る理由になる。':'旅の中で積み重ねた言葉や約束が、仲間との絆を形にしていく。';const lifeScene=eventSceneHTML(home?'home':'companion',lifeFallback,lifeText,['home','companion']);v.innerHTML=`${lifeScene}<div class="card home-card"><div class="card-title">家と暮らし</div><div class="small">現在の世界：${game.seed} <span class="life-badge">${worldLabel(game.seed)}</span><br>この町の家：${home?`${home.townName}の${home.rank}`:'未購入'}<br>伴侶：${allSpouses.length?allSpouses.map(c=>c.name).join(' / '):'なし'}<br>本命伴侶：${spouse()?spouse().name:'未設定'}</div><div class="row" style="margin-top:8px">${home?'<button class="btn green" onclick="restAtInn()">自宅で休む</button>':`<button class="btn gold" onclick="buyHouse()">この町に家を買う（${cost}G）</button>`}</div></div><div class="card"><div class="card-title">所有する家</div>${homeLines}</div><div class="card"><div class="card-title">仲間との絆</div><div class="small">伴侶は複数可。家がある町では伴侶を留守番させられます。留守番中の仲間は戦闘には参加しません。</div>${companionLines}</div>`;
 }
 
 function renderMarket(v){let t=town(), names={spice:'香辛料',ore:'鉱石',herb:'薬草',relic:'古遺物'};let trade=Object.keys(t.goods).map(k=>`<div class="item"><div><div class="item-name">${names[k]}</div><div class="small">価格：${t.goods[k]}G / 所持：${game.goods[k]}</div></div><div class="row"><button class="btn" onclick="buyGood('${k}')">買う</button><button class="btn gold" onclick="sellGood('${k}')" ${game.goods[k]<=0?'disabled':''}>売る</button></div></div>`).join('');let supplies=Object.keys(SUPPLY_ITEMS).map(k=>`<div class="item"><div><div class="item-name">${SUPPLY_ITEMS[k].name}</div><div class="small">価格：${supplyPrice(k)}G / 所持：${(game.supplies&&game.supplies[k])||0}</div><div class="market-effect">${SUPPLY_ITEMS[k].desc}</div></div><div class="row"><button class="btn gold" onclick="buySupply('${k}')">買う</button>${['herb','antidote'].includes(k)?`<button class="btn" onclick="useSupply('${k}')" ${((game.supplies&&game.supplies[k])||0)<=0?'disabled':''}>使う</button>`:''}</div></div>`).join('');v.innerHTML=`<div class="card"><div class="card-title">市場</div><div class="small">町ごとに価格が異なる交易品に加え、旅や戦闘に実効果のある道具を購入できます。15日は巡回行商の影響で道具が少し安くなります。</div></div><div class="card"><div class="card-title">旅と戦闘の道具</div>${supplies}</div><div class="card"><div class="card-title">交易品</div>${trade}</div><div class="card"><button class="btn red" onclick="blackMarket()">裏市場を覗く</button><div class="small">悪名が少し上がる可能性があるが、珍品を得られることがある。</div></div>`}
